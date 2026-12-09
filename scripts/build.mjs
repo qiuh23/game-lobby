@@ -6,7 +6,7 @@ import { sourceRevision, writeBuildInfo } from './build-info.mjs';
 
 export const PUBLIC_FILES = Object.freeze([
   'index.html', 'style.css', 'app.mjs', 'routing.mjs', 'favicon.svg',
-  'art/athlete.svg', 'art/wizard.svg', 'art/catan.svg', 'art/duel.svg',
+  'art/athlete.svg', 'art/wizard.svg', 'art/catan.svg', 'art/duel.svg', 'art/wonders.svg',
 ]);
 export const SITE_FILES = Object.freeze([...PUBLIC_FILES, 'config.json', 'build-info.json', 'deployment.json']);
 export const GLOBAL_HEADERS = '/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n  Cache-Control: no-store\n';

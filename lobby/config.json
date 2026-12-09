@@ -50,6 +50,16 @@
         "origin": "https://seven-wonders-duel-friends.qiuh23.workers.dev",
         "enabled": true
       }
+    },
+    "wonders": {
+      "aliyun": {
+        "origin": "https://wonders.magical-athlete-online.cn",
+        "enabled": true
+      },
+      "cloudflare": {
+        "origin": "https://seven-wonders-friends.qiuh23.workers.dev",
+        "enabled": true
+      }
     }
   }
 }

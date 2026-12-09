@@ -40,7 +40,7 @@ server {
 
     root /var/www/game-lobby/current/public;
     location = / { try_files /index.html =404; }
-    location ~ ^/(index\.html|config\.json|build-info\.json|deployment\.json|style\.css|app\.mjs|routing\.mjs|favicon\.svg|art/(athlete|wizard|catan|duel)\.svg)$ {
+    location ~ ^/(index\.html|config\.json|build-info\.json|deployment\.json|style\.css|app\.mjs|routing\.mjs|favicon\.svg|art/(athlete|wizard|catan|duel|wonders)\.svg)$ {
         try_files $uri =404;
     }
     location / { return 404; }

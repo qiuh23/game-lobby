@@ -3,6 +3,7 @@ export const gameInfo = Object.freeze({
   wizard: { name: '巫师牌', room: /^[A-Z2-9]{8}$/, watch: true },
   catan: { name: '卡坦岛好友桌', room: /^[A-HJ-NP-Z2-9]{6}$/, watch: false },
   duel: { name: '七大奇迹 · 对决', room: /^[A-HJ-NP-Z2-9]{6}$/, watch: false },
+  wonders: { name: '七大奇迹 · 多人版', room: /^[A-HJ-NP-Z2-9]{6}$/, watch: false },
 });
 export const games = Object.keys(gameInfo);
 export const servers = ['aliyun', 'cloudflare'];
