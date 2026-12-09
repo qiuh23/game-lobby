@@ -2,6 +2,7 @@ export const gameInfo = Object.freeze({
   athlete: { name: '胡闹运动会', room: /^[A-Z2-9]{6}$/, watch: true },
   wizard: { name: '巫师牌', room: /^[A-Z2-9]{8}$/, watch: true },
   catan: { name: '卡坦岛好友桌', room: /^[A-HJ-NP-Z2-9]{6}$/, watch: false },
+  duel: { name: '七大奇迹 · 对决', room: /^[A-HJ-NP-Z2-9]{6}$/, watch: false },
 });
 export const games = Object.keys(gameInfo);
 export const servers = ['aliyun', 'cloudflare'];
@@ -66,7 +67,7 @@ export function readInvitation(search) {
   const server = match[1] === 'A' ? 'aliyun' : 'cloudflare';
   if (params.has('server') && params.get('server') !== server) throw Error('邀请链接的服务器与房间码不一致。请使用原始游戏邀请。');
   if (params.has('watch') && !['0', '1'].includes(params.get('watch'))) throw Error('邀请链接的观战标记无效。');
-  if (params.get('watch') === '1' && !gameInfo[game].watch) throw Error('卡坦岛好友桌暂不支持观战，请向朋友索取加入邀请。');
+  if (params.get('watch') === '1' && !gameInfo[game].watch) throw Error(`${gameInfo[game].name}暂不支持观战，请向朋友索取加入邀请。`);
   if (params.has('lobbyHop') && params.get('lobbyHop') !== '1') throw Error('邀请链接的大厅跳转标记无效。');
   return { game, server, room: match[2], watch: params.get('watch') === '1' };
 }

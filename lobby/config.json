@@ -40,6 +40,16 @@
         "origin": "https://catan-friends.qiuh23.workers.dev",
         "enabled": true
       }
+    },
+    "duel": {
+      "aliyun": {
+        "origin": "https://duel.magical-athlete-online.cn",
+        "enabled": true
+      },
+      "cloudflare": {
+        "origin": "https://seven-wonders-duel-friends.qiuh23.workers.dev",
+        "enabled": true
+      }
     }
   }
 }

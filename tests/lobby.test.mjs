@@ -40,6 +40,10 @@ test('invitations convert only validated fields into game-specific links', () =>
   assert.equal(new URL(entryURL(global, 'wizard', 'cloudflare', wizard)).search, '?room=C-ABCD2345&watch=1');
   assert.equal(new URL(entryURL(cn, 'catan', 'aliyun', readInvitation('?game=catan&room=A-ABC234&watch=0'))).search,
     '?room=A-ABC234');
+  assert.equal(new URL(entryURL(cn, 'duel', 'aliyun', readInvitation('?game=duel&room=A-ABC234&watch=0'))).search,
+    '?room=A-ABC234');
+  assert.equal(new URL(entryURL(global, 'duel', 'cloudflare', readInvitation('?game=duel&room=C-XYZ789'))).search,
+    '?room=C-XYZ789');
   assert.equal(readInvitation('?unrelated=value'), null);
   assert.equal(entryURL(global, 'athlete', 'cloudflare', athlete), null);
   assert.equal(lobbyURL(global, 'cloudflare', athlete), null);
@@ -58,6 +62,8 @@ test('malformed or ambiguous invitations fail closed', () => {
     '?game=wizard&room=C-ABC234',
     '?game=catan&room=A-ABO234',
     '?game=catan&room=A-ABC234&watch=1',
+    '?game=duel&room=A-ABO234',
+    '?game=duel&room=A-ABC234&watch=1',
     '?room=C-ABCD2345',
   ]) assert.throws(() => readInvitation(search), undefined, search);
 });

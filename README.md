@@ -1,6 +1,6 @@
 # Game Lobby
 
-A standalone static lobby for Magical Athlete, Wizard Friends, and Catan Friends. Each build contains only the game origins for its own edition, and room invitations stay on the server identified by their prefix.
+A standalone static lobby for Magical Athlete, Wizard Friends, Catan Friends, and Seven Wonders Duel Friends. Each build contains only the game origins for its own edition, and room invitations stay on the server identified by their prefix.
 
 | Edition | Hosting | Build output |
 | --- | --- | --- |

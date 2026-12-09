@@ -1,0 +1,223 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" fill="none">
+<title>七大奇迹 · 对决：古代文明牌阵、奇迹石碑与军事冲突轨</title>
+<desc>爱琴海暮金桌台上的七大奇迹对决实体桌游插图：上方为古铜军事冲突轨与五枚进步圆章，中央为三层交错时代建筑牌阵，两侧为奇迹牌与浮雕金币。原创大厅插图。</desc>
+<defs>
+  <linearGradient id="duel-bg" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#19324a"/>
+    <stop offset="0.55" stop-color="#1e3c57"/>
+    <stop offset="1" stop-color="#122334"/>
+  </linearGradient>
+  <radialGradient id="duel-sun" cx="515" cy="68" r="185" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#f6d58b" stop-opacity=".42"/>
+    <stop offset="0.45" stop-color="#d89d4c" stop-opacity=".16"/>
+    <stop offset="1" stop-color="#19324a" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="duel-marble" x1="320" y1="36" x2="320" y2="336" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#f7efe0"/>
+    <stop offset="1" stop-color="#e8d9bc"/>
+  </linearGradient>
+  <linearGradient id="duel-gold" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#f7da8d"/>
+    <stop offset="1" stop-color="#c9933b"/>
+  </linearGradient>
+  <linearGradient id="duel-back" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#7c5230"/>
+    <stop offset="1" stop-color="#4e301a"/>
+  </linearGradient>
+  <linearGradient id="duel-sky-w1" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#e39d52"/>
+    <stop offset="0.6" stop-color="#f6d796"/>
+    <stop offset="1" stop-color="#2a6882"/>
+  </linearGradient>
+  <linearGradient id="duel-sky-w2" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#4d8bb8"/>
+    <stop offset="0.62" stop-color="#e8d4a3"/>
+    <stop offset="1" stop-color="#c99e57"/>
+  </linearGradient>
+  <pattern id="duel-meander" width="24" height="12" patternUnits="userSpaceOnUse">
+    <path d="M0 10h8V4h8v4h-4V6" stroke="#c59748" stroke-width="1.2" opacity=".32"/>
+  </pattern>
+</defs>
+
+<!-- Aegean Twilight Backdrop & Sun Halo -->
+<rect width="640" height="360" fill="url(#duel-bg)"/>
+<rect width="640" height="360" fill="url(#duel-sun)"/>
+<!-- Subtle Mediterranean water ripples & distant temple horizon -->
+<g stroke="#8fb8d6" stroke-width="1.5" stroke-linecap="round" opacity=".18">
+  <path d="M22 68q26-7 52 0M548 82q32-8 64 0M18 308q28-7 56 0M550 314q30-7 60 0"/>
+</g>
+<g opacity=".12" fill="#f3d696">
+  <path d="M498 92 536 74 574 92H498ZM506 94h5v24h-5zm12 0h5v24h-5zm13 0h5v24h-5zm13 0h5v24h-5zm13 0h5v24h-5zM496 118h80v5h-80z"/>
+</g>
+
+<!-- Raised Carved Travertine Tabletop Board -->
+<ellipse cx="320" cy="316" rx="236" ry="30" fill="#07111a" opacity=".46"/>
+<!-- Slab thickness -->
+<rect x="116" y="42" width="408" height="278" rx="18" fill="#8b6b3a"/>
+<rect x="116" y="34" width="408" height="276" rx="18" fill="url(#duel-marble)" stroke="#b88738" stroke-width="2"/>
+<!-- Inner double hairline bronze frame -->
+<rect x="125" y="43" width="390" height="258" rx="12" stroke="#c79e54" stroke-width="1.2" opacity=".7"/>
+<rect x="129" y="47" width="382" height="10" fill="url(#duel-meander)"/>
+
+<!-- Military Conflict Track (Top Center) -->
+<g transform="translate(154 62)">
+  <rect width="332" height="26" rx="13" fill="#5e2321" stroke="#b88738" stroke-width="1.6"/>
+  <rect x="4" y="4" width="324" height="18" rx="9" fill="#772c29"/>
+  <!-- Notches -->
+  <g stroke="#e6c178" stroke-width="1.4" opacity=".65">
+    <line x1="36" y1="8" x2="36" y2="18"/><line x1="64" y1="9" x2="64" y2="17"/>
+    <line x1="92" y1="8" x2="92" y2="18"/><line x1="120" y1="9" x2="120" y2="17"/>
+    <line x1="148" y1="9" x2="148" y2="17"/><line x1="166" y1="6" x2="166" y2="20"/>
+    <line x1="184" y1="9" x2="184" y2="17"/><line x1="212" y1="9" x2="212" y2="17"/>
+    <line x1="240" y1="8" x2="240" y2="18"/><line x1="268" y1="9" x2="268" y2="17"/>
+    <line x1="296" y1="8" x2="296" y2="18"/>
+  </g>
+  <!-- Raid Tokens -->
+  <rect x="78" y="21" width="28" height="11" rx="4" fill="#e6c178" stroke="#7d561f" stroke-width="1"/>
+  <text x="92" y="29.5" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="8.5" fill="#4f2014">-2</text>
+  <rect x="226" y="21" width="28" height="11" rx="4" fill="#e6c178" stroke="#7d561f" stroke-width="1"/>
+  <text x="240" y="29.5" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="8.5" fill="#4f2014">-2</text>
+  <!-- Conflict Shield Pawn -->
+  <g transform="translate(198 13)">
+    <circle r="13" fill="#2d110e" opacity=".32" cy="2"/>
+    <path d="M0-12 11-7v6c0 7-4.5 11.5-11 14-6.5-2.5-11-7-11-14v-6Z" fill="url(#duel-gold)" stroke="#6e4415" stroke-width="1.4"/>
+    <path d="M0-8 7-4.8v4.2c0 4.6-2.9 7.5-7 9.3-4.1-1.8-7-4.7-7-9.3v-4.2Z" fill="#b4342e"/>
+    <path d="M-2.8-1.5 0-4.8 2.8-1.5 0 4.6Z" fill="#f7da8d"/>
+  </g>
+</g>
+
+<!-- Five Embossed Emerald Progress Medallions -->
+<g transform="translate(320 107)">
+  <g transform="translate(-76 0)"><circle r="11" fill="#18543e" stroke="#c89a45" stroke-width="1.8"/><circle r="7.5" stroke="#79c7a4" stroke-width=".9" opacity=".7"/><path d="M-3 3 0-4 3 3M-2 1h4" stroke="#f6e6bc" stroke-width="1.3" stroke-linecap="round"/></g>
+  <g transform="translate(-38 0)"><circle r="11" fill="#18543e" stroke="#c89a45" stroke-width="1.8"/><circle r="7.5" stroke="#79c7a4" stroke-width=".9" opacity=".7"/><path d="M-4 2h8M0-4v6M-3-2l3-2 3 2" stroke="#f6e6bc" stroke-width="1.2" stroke-linecap="round"/></g>
+  <g transform="translate(0 0)"><circle r="11" fill="#18543e" stroke="#c89a45" stroke-width="1.8"/><circle r="7.5" stroke="#79c7a4" stroke-width=".9" opacity=".7"/><circle r="3" stroke="#f6e6bc" stroke-width="1.3"/></g>
+  <g transform="translate(38 0)"><circle r="11" fill="#18543e" stroke="#c89a45" stroke-width="1.8"/><circle r="7.5" stroke="#79c7a4" stroke-width=".9" opacity=".7"/><path d="M-4 3 0-3 4 3Z" stroke="#f6e6bc" stroke-width="1.2" stroke-linejoin="round"/></g>
+  <g transform="translate(76 0)"><circle r="11" fill="#18543e" stroke="#c89a45" stroke-width="1.8"/><circle r="7.5" stroke="#79c7a4" stroke-width=".9" opacity=".7"/><path d="M-3-3h6v6h-6Z" stroke="#f6e6bc" stroke-width="1.2"/></g>
+</g>
+
+<!-- Iconic Age Pyramid of Tactile Tabletop Cards -->
+<!-- Row 1 (Top: 2 Face-Up Cards) -->
+<g transform="translate(248 130)">
+  <rect x="2" y="3" width="66" height="84" rx="7" fill="#b7a078" opacity=".55"/>
+  <rect width="66" height="84" rx="7" fill="#faf4e6" stroke="#b9a47e" stroke-width="1.4"/>
+  <path d="M3 10a7 7 0 0 1 7-7h46a7 7 0 0 1 7 7v14H3Z" fill="#1e5c99"/>
+  <text x="33" y="18" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="11" fill="#fffaf0">III · 4</text>
+  <rect x="6" y="28" width="54" height="44" rx="3" fill="#d9e4ee"/>
+  <!-- Classical temple facade glyph -->
+  <path d="M16 52 33 41 50 52ZM20 53h4v14h-4zm11 0h4v14h-4zm11 0h4v14h-4zM15 67h36v3H15z" fill="#1e5c99" opacity=".75"/>
+</g>
+<g transform="translate(326 130)">
+  <rect x="2" y="3" width="66" height="84" rx="7" fill="#b7a078" opacity=".55"/>
+  <rect width="66" height="84" rx="7" fill="#faf4e6" stroke="#b9a47e" stroke-width="1.4"/>
+  <path d="M3 10a7 7 0 0 1 7-7h46a7 7 0 0 1 7 7v14H3Z" fill="#1f6e52"/>
+  <circle cx="33" cy="14" r="5" stroke="#f7e8c0" stroke-width="1.4"/>
+  <rect x="6" y="28" width="54" height="44" rx="3" fill="#dcebe4"/>
+  <!-- Astrolabe / science scroll glyph -->
+  <circle cx="33" cy="50" r="12" stroke="#1f6e52" stroke-width="2" opacity=".75"/>
+  <path d="M33 38v24M21 50h24" stroke="#1f6e52" stroke-width="1.4" opacity=".6"/>
+</g>
+
+<!-- Row 2 (Middle: 3 Engraved Face-Down Age Cards) -->
+<g transform="translate(209 166)">
+  <rect x="2" y="4" width="66" height="86" rx="7" fill="#3a2414" opacity=".32"/>
+  <rect width="66" height="86" rx="7" fill="url(#duel-back)" stroke="#cfa052" stroke-width="1.6"/>
+  <rect x="6" y="6" width="54" height="74" rx="4" stroke="#e4bc6e" stroke-width="1" stroke-dasharray="3 2" opacity=".65"/>
+  <text x="33" y="51" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="24" fill="#f3d48c">I</text>
+</g>
+<g transform="translate(287 166)">
+  <rect x="2" y="4" width="66" height="86" rx="7" fill="#3a2414" opacity=".32"/>
+  <rect width="66" height="86" rx="7" fill="url(#duel-back)" stroke="#cfa052" stroke-width="1.6"/>
+  <rect x="6" y="6" width="54" height="74" rx="4" stroke="#e4bc6e" stroke-width="1" stroke-dasharray="3 2" opacity=".65"/>
+  <text x="33" y="51" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="24" fill="#f3d48c">I</text>
+</g>
+<g transform="translate(365 166)">
+  <rect x="2" y="4" width="66" height="86" rx="7" fill="#3a2414" opacity=".32"/>
+  <rect width="66" height="86" rx="7" fill="url(#duel-back)" stroke="#cfa052" stroke-width="1.6"/>
+  <rect x="6" y="6" width="54" height="74" rx="4" stroke="#e4bc6e" stroke-width="1" stroke-dasharray="3 2" opacity=".65"/>
+  <text x="33" y="51" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="24" fill="#f3d48c">I</text>
+</g>
+
+<!-- Row 3 (Front: 4 Playable Gold-Rimmed Cards) -->
+<!-- Card 1: Brown Raw Resource -->
+<g transform="translate(170 206)">
+  <rect x="2" y="5" width="68" height="88" rx="8" fill="#4f3717" opacity=".35"/>
+  <rect width="68" height="88" rx="8" fill="#fdf7ea" stroke="#d9a543" stroke-width="2.4"/>
+  <path d="M3 10a7 7 0 0 1 7-7h48a7 7 0 0 1 7 7v14H3Z" fill="#7e4f2c"/>
+  <circle cx="16" cy="13.5" r="5.5" fill="#f4e6c7"/><circle cx="16" cy="13.5" r="3.2" fill="#7e4f2c"/>
+  <rect x="6" y="27" width="56" height="42" rx="3" fill="#ead8be"/>
+  <!-- Timber stacks -->
+  <g fill="#7e4f2c" opacity=".82"><rect x="14" y="52" width="40" height="6" rx="3"/><rect x="17" y="44" width="34" height="6" rx="3"/><rect x="21" y="36" width="26" height="6" rx="3"/></g>
+  <rect x="12" y="73" width="44" height="10" rx="5" fill="#e9d8b4"/>
+</g>
+<!-- Card 2: Crimson Military -->
+<g transform="translate(248 206)">
+  <rect x="2" y="5" width="68" height="88" rx="8" fill="#4f3717" opacity=".35"/>
+  <rect width="68" height="88" rx="8" fill="#fdf7ea" stroke="#d9a543" stroke-width="2.4"/>
+  <path d="M3 10a7 7 0 0 1 7-7h48a7 7 0 0 1 7 7v14H3Z" fill="#a63230"/>
+  <path d="M34 8l5 2v3c0 3-2 5-5 6-3-1-5-3-5-6v-3Z" fill="#f7da8d"/>
+  <rect x="6" y="27" width="56" height="42" rx="3" fill="#f0d9d5"/>
+  <!-- Watchtower & Spear -->
+  <path d="M23 64V42h22v22H23ZM20 42l14-9 14 9H20Z" fill="#a63230" opacity=".8"/>
+  <rect x="31" y="51" width="6" height="13" fill="#f0d9d5"/>
+  <rect x="12" y="73" width="44" height="10" rx="5" fill="#e9d8b4"/>
+</g>
+<!-- Card 3: Ochre Commercial -->
+<g transform="translate(326 206)">
+  <rect x="2" y="5" width="68" height="88" rx="8" fill="#4f3717" opacity=".35"/>
+  <rect width="68" height="88" rx="8" fill="#fdf7ea" stroke="#d9a543" stroke-width="2.4"/>
+  <path d="M3 10a7 7 0 0 1 7-7h48a7 7 0 0 1 7 7v14H3Z" fill="#b57514"/>
+  <circle cx="34" cy="13.5" r="5.5" fill="#f7da8d"/><text x="34" y="16.5" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="9" fill="#4f2c05">4</text>
+  <rect x="6" y="27" width="56" height="42" rx="3" fill="#f2e4c4"/>
+  <!-- Merchant Galley Sail -->
+  <path d="M18 56c10 7 24 7 32 0H18ZM33 34c11 4 12 14 9 19H28c2-6 2-13 5-19Z" fill="#b57514" opacity=".84"/>
+  <rect x="12" y="73" width="44" height="10" rx="5" fill="#e9d8b4"/>
+</g>
+<!-- Card 4: Lapis Civic -->
+<g transform="translate(404 206)">
+  <rect x="2" y="5" width="68" height="88" rx="8" fill="#4f3717" opacity=".35"/>
+  <rect width="68" height="88" rx="8" fill="#fdf7ea" stroke="#d9a543" stroke-width="2.4"/>
+  <path d="M3 10a7 7 0 0 1 7-7h48a7 7 0 0 1 7 7v14H3Z" fill="#1e5c99"/>
+  <path d="M34 8l2 4 4.2.5-3.1 2.9.8 4.1-3.9-2-3.9 2 .8-4.1-3.1-2.9 4.2-.5Z" fill="#f7da8d"/>
+  <rect x="6" y="27" width="56" height="42" rx="3" fill="#d8e5f0"/>
+  <!-- Amphitheater arches -->
+  <path d="M14 64V44h40v20h-8V52a4 4 0 0 0-8 0v12h-8V52a4 4 0 0 0-8 0v12h-8Z" fill="#1e5c99" opacity=".82"/>
+  <rect x="12" y="73" width="44" height="10" rx="5" fill="#e9d8b4"/>
+</g>
+
+<!-- Left Foreground: Colossus Wonder Plaque + Embossed Gold Coins -->
+<g transform="translate(86 196) rotate(-10)">
+  <rect x="-56" y="-44" width="116" height="86" rx="9" fill="#09131d" opacity=".36" transform="translate(4 7)"/>
+  <rect x="-56" y="-44" width="116" height="86" rx="9" fill="#faf2e0" stroke="#c69540" stroke-width="2.2"/>
+  <rect x="-49" y="-37" width="102" height="54" rx="5" fill="url(#duel-sky-w1)"/>
+  <!-- Sun & Colossus Silhouette -->
+  <circle cx="22" cy="-16" r="12" fill="#fff2be" opacity=".9"/>
+  <path d="M-24 17v-16h12v16zm18 0V-14l6-12 6 12V17zm18 0V2h16v15z" fill="#6b4b1e" opacity=".78"/>
+  <path d="M-49 5q25-6 51 0t51 0v12H-49Z" fill="#1f536e" opacity=".75"/>
+  <rect x="-42" y="24" width="88" height="10" rx="5" fill="#1e4b7a"/>
+</g>
+
+<!-- Embossed Gold Drachma Coin Stack (Bottom Left) -->
+<g transform="translate(106 300)">
+  <ellipse cx="4" cy="14" rx="36" ry="11" fill="#07111a" opacity=".38"/>
+  <ellipse cx="-14" cy="6" rx="22" ry="14" fill="#9a6920"/>
+  <ellipse cx="-14" cy="1" rx="22" ry="14" fill="url(#duel-gold)" stroke="#7a5114" stroke-width="1.3"/>
+  <ellipse cx="-14" cy="1" rx="16" ry="9.5" stroke="#fff0b8" stroke-width="1" opacity=".75"/>
+  <text x="-14" y="5" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="13" fill="#523108">6</text>
+  <ellipse cx="18" cy="10" rx="17" ry="11" fill="#9a6920"/>
+  <ellipse cx="18" cy="6" rx="17" ry="11" fill="url(#duel-gold)" stroke="#7a5114" stroke-width="1.3"/>
+  <text x="18" y="9.5" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="11" fill="#523108">3</text>
+</g>
+
+<!-- Right Foreground: Great Pyramids & Lighthouse Wonder Plaque -->
+<g transform="translate(552 212) rotate(9)">
+  <rect x="-56" y="-44" width="116" height="86" rx="9" fill="#09131d" opacity=".36" transform="translate(4 7)"/>
+  <rect x="-56" y="-44" width="116" height="86" rx="9" fill="#faf2e0" stroke="#c69540" stroke-width="2.2"/>
+  <rect x="-49" y="-37" width="102" height="54" rx="5" fill="url(#duel-sky-w2)"/>
+  <!-- Great Pyramids Silhouette -->
+  <path d="M-40 17 -10-20 20 17Z" fill="#b48342"/>
+  <path d="M-10-20 20 17H-10Z" fill="#8d6229"/>
+  <path d="M4 17 28-10 48 17Z" fill="#c99a54"/>
+  <path d="M28-10 48 17H28Z" fill="#9a6e30"/>
+  <rect x="-42" y="24" width="88" height="10" rx="5" fill="#b88738"/>
+</g>
+</svg>

@@ -35,7 +35,7 @@ const [routing, release, target, commit, run, pr] = process.argv.slice(2);
 const { validateConfig } = await import(pathToFileURL(routing).href);
 const publicDirectory = join(release, 'public');
 const files = ['index.html', 'style.css', 'app.mjs', 'routing.mjs', 'favicon.svg',
-  'config.json', 'build-info.json', 'art/athlete.svg', 'art/wizard.svg', 'art/catan.svg'];
+  'config.json', 'build-info.json', 'art/athlete.svg', 'art/wizard.svg', 'art/catan.svg', 'art/duel.svg'];
 if (lstatSync(join(publicDirectory, 'deployment.json'), { throwIfNoEntry: false }) || run) files.push('deployment.json');
 if (!lstatSync(release).isDirectory() || !lstatSync(publicDirectory).isDirectory() ||
     !lstatSync(join(publicDirectory, 'art')).isDirectory()) throw Error('Unsafe static release directory.');
