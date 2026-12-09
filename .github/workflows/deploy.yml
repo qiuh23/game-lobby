@@ -1,0 +1,141 @@
+name: Reusable dual-site lobby deployment
+on:
+  workflow_call:
+    inputs:
+      target:
+        required: true
+        type: string
+      commit:
+        required: true
+        type: string
+      checks_run_id:
+        required: true
+        type: string
+      pr_number:
+        required: true
+        type: string
+      allow_fork_preview:
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  actions: write
+  pull-requests: read
+  id-token: write
+
+jobs:
+  release:
+    if: vars.AUTO_DEPLOY_ENABLED == 'true' && github.ref == 'refs/heads/main' && (inputs.target == 'preview' || inputs.target == 'production')
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    concurrency:
+      group: game-lobby-deploy-${{ inputs.target }}
+      cancel-in-progress: false
+    environment:
+      name: ${{ inputs.target }}
+      url: ${{ inputs.target == 'preview' && 'https://game-lobby-preview.qiuh23.workers.dev' || 'https://game-lobby.qiuh23.workers.dev' }}
+    env:
+      CHECKS_RUN_ID: ${{ inputs.checks_run_id }}
+      EXPECTED_TARGET: ${{ inputs.target }}
+      EXPECTED_COMMIT: ${{ inputs.commit }}
+      EXPECTED_PR_NUMBER: ${{ inputs.pr_number }}
+      ALLOW_FORK_PREVIEW: ${{ inputs.allow_fork_preview }}
+      ALIYUN_PREVIEW_ORIGIN: ${{ vars.ALIYUN_PREVIEW_ORIGIN }}
+      ALIYUN_REGION_ID: ${{ vars.ALIYUN_REGION_ID }}
+      ALIYUN_INSTANCE_ID: ${{ vars.ALIYUN_INSTANCE_ID }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+      - name: Initialize trusted deployment paths
+        run: |
+          printf 'RELEASE_RECORD=%s/release-record.json\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+          printf 'WORKER_ARTIFACT_DIR=%s/worker-release\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+          printf 'WRANGLER_TOOL_DIR=%s/wrangler-tool\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+      - name: Recheck provenance after waiting for the deployment queue
+        id: current
+        run: node scripts/deploy/ci-gate.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Verify ZIP digest and unpack only the static Worker files
+        if: steps.current.outputs.deploy == 'true'
+        run: node scripts/deploy/ci-release.mjs download-worker
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Prepare trusted Static Assets configuration
+        if: steps.current.outputs.deploy == 'true'
+        run: node scripts/deploy/ci-release.mjs prepare
+      - name: Install Wrangler from the trusted lockfile
+        if: steps.current.outputs.deploy == 'true'
+        run: npm ci --prefix "$WRANGLER_TOOL_DIR"
+      - name: Set up the fixed Aliyun CLI
+        if: steps.current.outputs.deploy == 'true'
+        uses: aliyun/setup-aliyun-cli-action@09a5f86915bb556e27bf050e9a5e339aeb073df5
+        with:
+          version: 3.5.2
+      - name: Record the previous Cloudflare version
+        if: steps.current.outputs.deploy == 'true'
+        id: previous
+        run: node scripts/deploy/ci-release.mjs previous
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+      - name: Set up the fixed Wrangler
+        if: steps.current.outputs.deploy == 'true'
+        uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: 4.157.0
+          packageManager: npm
+          workingDirectory: ${{ runner.temp }}/wrangler-tool
+          command: --version
+      - name: Obtain target-scoped temporary Aliyun credentials
+        if: steps.current.outputs.deploy == 'true'
+        id: credentials
+        uses: aliyun/configure-aliyun-credentials-action@1e5248c8d5d93a8781ac344a68e19a43341e79e6
+        with:
+          role-to-assume: ${{ vars.ALIYUN_ROLE_ARN }}
+          oidc-provider-arn: ${{ vars.ALIYUN_OIDC_PROVIDER_ARN }}
+          audience: sts.aliyuncs.com
+          role-session-name: lobby-${{ inputs.target }}-${{ github.run_id }}
+          role-session-expiration: 3600
+      - name: Install the matching static release through Cloud Assistant
+        if: steps.current.outputs.deploy == 'true'
+        id: aliyun
+        run: node scripts/deploy/ci-release.mjs install
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Upload the checked files to Workers Static Assets
+        if: steps.current.outputs.deploy == 'true'
+        id: worker
+        run: node scripts/deploy/cloudflare-command.mjs deploy
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+      - name: Verify both public static releases
+        if: steps.current.outputs.deploy == 'true'
+        id: verify
+        run: node scripts/deploy/ci-release.mjs verify
+      - name: Restore the previous Aliyun release on failure
+        if: always() && steps.credentials.outcome == 'success' && (steps.aliyun.outcome == 'failure' || steps.worker.outcome == 'failure' || steps.verify.outcome == 'failure' || steps.aliyun.outcome == 'cancelled' || steps.worker.outcome == 'cancelled' || steps.verify.outcome == 'cancelled')
+        run: node scripts/deploy/ci-release.mjs rollback
+      - name: Restore the previous Cloudflare version on failure
+        if: always() && steps.previous.outputs.version != '' && (steps.worker.outcome == 'failure' || steps.verify.outcome == 'failure' || steps.worker.outcome == 'cancelled' || steps.verify.outcome == 'cancelled')
+        run: node scripts/deploy/cloudflare-command.mjs rollback
+        env:
+          PREVIOUS_WORKER_VERSION: ${{ steps.previous.outputs.version }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+      - name: Remove consumed artifacts after successful verification
+        if: steps.current.outputs.deploy == 'true' && steps.verify.outcome == 'success'
+        continue-on-error: true
+        run: node scripts/deploy/ci-release.mjs cleanup
+        env:
+          GITHUB_TOKEN: ${{ github.token }}

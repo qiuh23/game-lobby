@@ -1,0 +1,12 @@
+{
+  "production": {
+    "cloudflareOrigin": "https://game-lobby.qiuh23.workers.dev",
+    "aliyunOrigin": "https://magical-athlete-online.cn",
+    "allowInsecureHttp": false
+  },
+  "preview": {
+    "cloudflareOrigin": "https://game-lobby-preview.qiuh23.workers.dev",
+    "aliyunOrigin": "http://115.29.188.62:8088",
+    "allowInsecureHttp": true
+  }
+}

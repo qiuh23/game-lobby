@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "lobbies": {
+    "aliyun": {
+      "url": "https://magical-athlete-online.cn/",
+      "enabled": true
+    },
+    "cloudflare": {
+      "url": "https://game-lobby.qiuh23.workers.dev/",
+      "enabled": true
+    }
+  },
+  "entries": {
+    "athlete": {
+      "aliyun": {
+        "origin": "https://athlete.magical-athlete-online.cn",
+        "enabled": true
+      },
+      "cloudflare": {
+        "origin": "https://magical-athlete.qiuh23.workers.dev",
+        "enabled": true
+      }
+    },
+    "wizard": {
+      "aliyun": {
+        "origin": "https://wizard.magical-athlete-online.cn",
+        "enabled": true
+      },
+      "cloudflare": {
+        "origin": "https://wizard-friends.qiuh23.workers.dev",
+        "enabled": true
+      }
+    },
+    "catan": {
+      "aliyun": {
+        "origin": "https://catan.magical-athlete-online.cn",
+        "enabled": true
+      },
+      "cloudflare": {
+        "origin": "https://catan-friends.qiuh23.workers.dev",
+        "enabled": true
+      }
+    }
+  }
+}

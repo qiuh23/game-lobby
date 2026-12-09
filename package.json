@@ -1,0 +1,22 @@
+{
+  "name": "game-lobby",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "devDependencies": {
+    "wrangler": "4.157.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:cn": "node scripts/build.mjs --cn",
+    "build:global": "node scripts/build.mjs --global",
+    "test": "node --test tests/*.test.mjs",
+    "worker:check": "npm run build:global && wrangler deploy --dry-run",
+    "generate:catan-art": "node scripts/generate-catan-art.mjs",
+    "preview:cn": "node scripts/preview-server.mjs cn",
+    "preview:global": "node scripts/preview-server.mjs global"
+  }
+}

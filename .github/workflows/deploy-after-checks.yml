@@ -1,0 +1,64 @@
+name: Deploy checked lobby
+on:
+  workflow_run:
+    workflows: [Checks]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      checks_run_id:
+        description: Checks run ID to deploy
+        required: true
+        type: string
+      allow_fork_preview:
+        description: Maintainer reviewed the exact fork commit for the shared preview
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  actions: read
+  pull-requests: read
+
+jobs:
+  select:
+    if: vars.AUTO_DEPLOY_ENABLED == 'true' && (github.event_name == 'workflow_run' || github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      deploy: ${{ steps.gate.outputs.deploy }}
+      target: ${{ steps.gate.outputs.target }}
+      commit: ${{ steps.gate.outputs.commit }}
+      run_id: ${{ steps.gate.outputs.run_id }}
+      pr_number: ${{ steps.gate.outputs.pr_number }}
+      allow_fork_preview: ${{ github.event_name == 'workflow_dispatch' && inputs.allow_fork_preview && 'true' || 'false' }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+      - name: Select the current eligible Checks artifacts
+        id: gate
+        run: node scripts/deploy/ci-gate.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+  deploy:
+    needs: select
+    if: needs.select.outputs.deploy == 'true'
+    permissions:
+      contents: read
+      actions: write
+      pull-requests: read
+      id-token: write
+    uses: ./.github/workflows/deploy.yml
+    with:
+      target: ${{ needs.select.outputs.target }}
+      commit: ${{ needs.select.outputs.commit }}
+      checks_run_id: ${{ needs.select.outputs.run_id }}
+      pr_number: ${{ needs.select.outputs.pr_number }}
+      allow_fork_preview: ${{ needs.select.outputs.allow_fork_preview }}
+    secrets: inherit

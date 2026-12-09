@@ -1,0 +1,131 @@
+name: Deployment authorization check
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Environment to verify
+        type: choice
+        required: true
+        default: preview
+        options: [preview, production]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  preview-authorization:
+    if: vars.AUTO_DEPLOY_BOOTSTRAP_VERIFY == 'true' && ((github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository) || (github.event_name == 'workflow_dispatch' && inputs.target == 'preview' && github.ref == 'refs/heads/main'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: preview
+    steps:
+      # Use only the fixed identity probe and pinned actions.
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+      - uses: aliyun/setup-aliyun-cli-action@09a5f86915bb556e27bf050e9a5e339aeb073df5 # v1
+        with:
+          version: 3.5.2
+      - uses: aliyun/configure-aliyun-credentials-action@1e5248c8d5d93a8781ac344a68e19a43341e79e6 # v1
+        with:
+          role-to-assume: ${{ vars.ALIYUN_ROLE_ARN }}
+          oidc-provider-arn: ${{ vars.ALIYUN_OIDC_PROVIDER_ARN }}
+          audience: sts.aliyuncs.com
+          role-session-name: lobby-preview-auth-${{ github.run_id }}
+          role-session-expiration: 1800
+      - name: Prove scoped Cloud Assistant authorization with a harmless command
+        env:
+          ALIYUN_REGION_ID: ${{ vars.ALIYUN_REGION_ID }}
+          ALIYUN_INSTANCE_ID: ${{ vars.ALIYUN_INSTANCE_ID }}
+        run: |
+          node --input-type=module <<'NODE'
+          import {execFileSync} from 'node:child_process';
+          import {appendFile} from 'node:fs/promises';
+          const username='game-lobby-preview-deploy';
+          const region=process.env.ALIYUN_REGION_ID,instance=process.env.ALIYUN_INSTANCE_ID;
+          if(!/^cn-[a-z0-9-]+$/.test(region??'')||!/^i-[a-z0-9]+$/.test(instance??''))throw Error('Missing fixed preview deployment target.');
+          function api(operation,args){
+            try{return JSON.parse(execFileSync('aliyun',['ecs',operation,'--region',region,'--RegionId',region,...args],{encoding:'utf8',stdio:['ignore','pipe','pipe'],timeout:45000,maxBuffer:1024*1024}));}
+            catch {
+              throw Error(`Scoped Aliyun ${operation} failed. Inspect Cloud Assistant privately.`);
+            }
+          }
+          const command=Buffer.from('id -un\n').toString('base64');
+          const started=api('RunCommand',['--InstanceId.1',instance,'--Name','lobby-preview-auth-check','--Type','RunShellScript','--Username',username,'--WorkingDir','/tmp','--Timeout','60','--KeepCommand','false','--RepeatMode','Once','--ContentEncoding','Base64','--CommandContent',command]);
+          if(typeof started.InvokeId!=='string'||!/^t-[A-Za-z0-9-]+$/.test(started.InvokeId))throw Error('No authorization-check invocation ID returned.');
+          let confirmed=false;
+          for(let attempt=0;attempt<30;attempt++){
+            await new Promise(resolve=>setTimeout(resolve,2000));
+            const result=api('DescribeInvocationResults',['--InvokeId',started.InvokeId,'--InstanceId',instance,'--ContentEncoding','Base64']);
+            const row=result.Invocation?.InvocationResults?.InvocationResult?.[0];
+            if(!row)continue;
+            if(row.InvocationStatus==='Success'&&row.ExitCode===0){
+              if(Buffer.from(row.Output??'','base64').toString('utf8').trim()!==username)throw Error('Cloud Assistant ran under an unexpected operating-system identity.');
+              confirmed=true;break;
+            }
+            if(['Success','Failed','Timeout','Cancelled','Stopped','Terminated','Invalid'].includes(row.InvocationStatus))throw Error(`Harmless preview authorization check failed (${row.InvocationStatus}).`);
+          }
+          if(!confirmed)throw Error('Preview authorization result timed out.');
+          console.log('GitHub OIDC and instance-scoped preview Cloud Assistant execution/read authorization verified.');
+          await appendFile(process.env.GITHUB_STEP_SUMMARY,'Preview OIDC → scoped STS → fixed ECS → game-lobby-preview-deploy identity verified using `id -un`. No application release was performed. Disable AUTO_DEPLOY_BOOTSTRAP_VERIFY after this check.\n');
+          NODE
+
+  production-authorization:
+    if: vars.AUTO_DEPLOY_BOOTSTRAP_VERIFY == 'true' && github.event_name == 'workflow_dispatch' && inputs.target == 'production' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: production
+    steps:
+      # Use only the fixed identity probe and pinned actions.
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+      - uses: aliyun/setup-aliyun-cli-action@09a5f86915bb556e27bf050e9a5e339aeb073df5 # v1
+        with:
+          version: 3.5.2
+      - uses: aliyun/configure-aliyun-credentials-action@1e5248c8d5d93a8781ac344a68e19a43341e79e6 # v1
+        with:
+          role-to-assume: ${{ vars.ALIYUN_ROLE_ARN }}
+          oidc-provider-arn: ${{ vars.ALIYUN_OIDC_PROVIDER_ARN }}
+          audience: sts.aliyuncs.com
+          role-session-name: lobby-production-auth-${{ github.run_id }}
+          role-session-expiration: 1800
+      - name: Prove scoped Cloud Assistant authorization with a harmless command
+        env:
+          ALIYUN_REGION_ID: ${{ vars.ALIYUN_REGION_ID }}
+          ALIYUN_INSTANCE_ID: ${{ vars.ALIYUN_INSTANCE_ID }}
+        run: |
+          node --input-type=module <<'NODE'
+          import {execFileSync} from 'node:child_process';
+          import {appendFile} from 'node:fs/promises';
+          const username='game-lobby-deploy';
+          const region=process.env.ALIYUN_REGION_ID,instance=process.env.ALIYUN_INSTANCE_ID;
+          if(!/^cn-[a-z0-9-]+$/.test(region??'')||!/^i-[a-z0-9]+$/.test(instance??''))throw Error('Missing fixed production deployment target.');
+          function api(operation,args){
+            try{return JSON.parse(execFileSync('aliyun',['ecs',operation,'--region',region,'--RegionId',region,...args],{encoding:'utf8',stdio:['ignore','pipe','pipe'],timeout:45000,maxBuffer:1024*1024}));}
+            catch {
+              throw Error(`Scoped Aliyun ${operation} failed. Inspect Cloud Assistant privately.`);
+            }
+          }
+          const command=Buffer.from('id -un\n').toString('base64');
+          const started=api('RunCommand',['--InstanceId.1',instance,'--Name','lobby-production-auth-check','--Type','RunShellScript','--Username',username,'--WorkingDir','/tmp','--Timeout','60','--KeepCommand','false','--RepeatMode','Once','--ContentEncoding','Base64','--CommandContent',command]);
+          if(typeof started.InvokeId!=='string'||!/^t-[A-Za-z0-9-]+$/.test(started.InvokeId))throw Error('No authorization-check invocation ID returned.');
+          let confirmed=false;
+          for(let attempt=0;attempt<30;attempt++){
+            await new Promise(resolve=>setTimeout(resolve,2000));
+            const result=api('DescribeInvocationResults',['--InvokeId',started.InvokeId,'--InstanceId',instance,'--ContentEncoding','Base64']);
+            const row=result.Invocation?.InvocationResults?.InvocationResult?.[0];
+            if(!row)continue;
+            if(row.InvocationStatus==='Success'&&row.ExitCode===0){
+              if(Buffer.from(row.Output??'','base64').toString('utf8').trim()!==username)throw Error('Cloud Assistant ran under an unexpected operating-system identity.');
+              confirmed=true;break;
+            }
+            if(['Success','Failed','Timeout','Cancelled','Stopped','Terminated','Invalid'].includes(row.InvocationStatus))throw Error(`Harmless production authorization check failed (${row.InvocationStatus}).`);
+          }
+          if(!confirmed)throw Error('Production authorization result timed out.');
+          console.log('GitHub OIDC and instance-scoped production Cloud Assistant execution/read authorization verified.');
+          await appendFile(process.env.GITHUB_STEP_SUMMARY,'Production OIDC → scoped STS → fixed ECS → game-lobby-deploy identity verified using `id -un`. No application release was performed. Disable AUTO_DEPLOY_BOOTSTRAP_VERIFY after this check.\n');
+          NODE

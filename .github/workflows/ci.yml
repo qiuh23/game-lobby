@@ -1,0 +1,54 @@
+name: Checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - run: npm run worker:check
+      - name: Package checked static assets
+        if: github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+        env:
+          COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
+          TARGET: ${{ github.event_name == 'pull_request' && 'preview' || 'production' }}
+          PR_NUMBER: ${{ github.event.pull_request.number || 0 }}
+        run: bash scripts/deploy/ci-artifacts.sh "$COMMIT" "$TARGET" "$GITHUB_RUN_ID" "$PR_NUMBER" "$RUNNER_TEMP/game-lobby-release"
+      - name: Upload the CN release
+        if: github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: aliyun-${{ github.event.pull_request.head.sha || github.sha }}
+          path: ${{ runner.temp }}/game-lobby-release/aliyun/
+          if-no-files-found: error
+          retention-days: 1
+          overwrite: true
+      - name: Upload the Global release
+        if: github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: worker-${{ github.event.pull_request.head.sha || github.sha }}
+          path: ${{ runner.temp }}/game-lobby-release/worker/
+          if-no-files-found: error
+          retention-days: 1
+          overwrite: true
